@@ -1,0 +1,4 @@
+.env
+*.exe
+price-monitor
+.snapshots/

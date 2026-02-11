@@ -1,0 +1,21 @@
+services:
+  price-monitor:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      DATA_API_URL: ${DATA_API_URL}
+      MATRIX_API_BASE_URL: ${MATRIX_API_BASE_URL}
+      MATRIX_PRODUCTS_ENDPOINT: ${MATRIX_PRODUCTS_ENDPOINT:-/v1/int-products}
+      MATRIX_PRICING_ENDPOINT: ${MATRIX_PRICING_ENDPOINT:-/v1/pricing}
+      CURRENCY_API_URL: ${CURRENCY_API_URL}
+      CURRENCY_API_KEY: ${CURRENCY_API_KEY}
+      SHOP_BASE_URL: ${SHOP_BASE_URL}
+      PORT: 8080
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
